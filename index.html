@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>مسابقة الأمان في ألعاب الإنترنت</title>
+<meta name="theme-color" content="#7C3AED"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<audio id="snd-correct" preload="auto"></audio>
+<audio id="snd-incorrect" preload="auto"></audio>
+<div class="container">
+  <div class="header">
+    <h1>🎮🛡️ مسابقة الأمان في ألعاب الإنترنت</h1>
+    <p>تطبيق ويب قابل للتثبيت — يعمل دون إنترنت وبصور وأصوات لكل إجابة.</p>
+  </div>
+  <div class="card" id="quiz">
+    <div class="q-index" id="q-idx"></div>
+    <div class="question" id="question"></div>
+    <div class="q-visual" id="q-visual"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="fb"></div>
+    <div class="actions">
+      <button class="action" id="next" onclick="next()" disabled>السؤال التالي ⭢</button>
+      <button class="action secondary" onclick="restart()">إعادة البدء ↺</button>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="footer">💡 تلميح: أضيفي التطبيق إلى شاشتك الرئيسية للتشغيل السريع حتى دون إنترنت.</div>
+  </div>
+  <div class="card" id="end" style="display:none">
+    <h2>النتيجة النهائية</h2>
+    <p style="font-size:18px">نتيجتك: <strong id="score"></strong></p>
+    <div class="actions"><button class="action" onclick="restart()">اللعب مجددًا ↺</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./service-worker.js').catch(console.error); });
+}
+</script>
+</body>
+</html>
